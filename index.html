@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora – Accueil</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+    --green: #10b981;
+    --navy: #0f172a;
+    --sidebar-bg: #f0f4ff;
+    --white: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --card-bg: #ffffff;
+    --sidebar-active: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+    --badge-red: #ef4444;
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
+    --shadow-md: 0 4px 18px rgba(0,0,0,0.10);
+    --sidebar-width: 220px;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { overflow-x: hidden; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #f0f4ff;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+    max-width: 100vw;
+    position: relative;
+  }
+
+  /* ───────────────── OVERLAY MOBILE ───────────────── */
+  .sidebar-overlay {
+    display: none;
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 99;
+  }
+  .sidebar-overlay.open { display: block; }
+
+  /* ───────────────── SIDEBAR ───────────────── */
+  .sidebar {
+    width: var(--sidebar-width);
+    min-height: 100vh;
+    background: var(--sidebar-bg);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 14px 20px;
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    z-index: 160;
+    transition: transform .3s cubic-bezier(.4,0,.2,1);
+  }
+
+ 
+  
+
+  .sidebar-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+  .sidebar-logo img {
+    width: 80px;
+    height: auto;
+    object-fit: contain;
+  }
+  .logo-placeholder {
+    width: 80px; height: 80px;
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 800; color: #fff;
+  }
+  .sidebar-logo-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--navy);
+    letter-spacing: 1px;
+    margin-top: 6px;
+  }
+  .sidebar-logo-sub {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .sidebar-nav {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+
+  .sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    transition: background .18s, color .18s;
+    position: relative;
+  }
+  .sidebar-nav a svg { flex-shrink: 0; }
+  .sidebar-nav a:hover { background: #e0e8ff; color: var(--primary); }
+  .sidebar-nav a.active {
+    background: var(--sidebar-active);
+    color: #fff !important;
+    box-shadow: 0 4px 14px rgba(37,99,235,.25);
+  }
+  .sidebar-nav a.active svg path,
+  .sidebar-nav a.active svg rect,
+  .sidebar-nav a.active svg circle,
+  .sidebar-nav a.active svg polyline,
+  .sidebar-nav a.active svg line { stroke: #fff !important; }
+
+  .nav-badge {
+    background: var(--badge-red);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 1px 6px;
+    margin-left: auto;
+  }
+
+  /* Community CTA card in sidebar */
+  .sidebar-cta {
+    background: linear-gradient(160deg, #1e3a8a 0%, #2563eb 40%, #059669 100%);
+    border-radius: 14px;
+    padding: 18px 14px 20px;
+    color: #fff;
+    margin-top: 14px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    box-shadow: 0 6px 24px rgba(37,99,235,.30);
+  }
+  .sidebar-cta h4 { font-size: 15px; font-weight: 800; line-height: 1.35; }
+  .sidebar-cta p { font-size: 11px; margin: 8px 0 0; opacity: .90; line-height: 1.6; }
+  .sidebar-cta a {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #fff; color: var(--primary);
+    font-size: 12px; font-weight: 700;
+    border-radius: 8px; padding: 8px 14px;
+    text-decoration: none;
+    transition: opacity .2s;
+    margin-top: 14px;
+    align-self: flex-start;
+  }
+  .sidebar-cta a:hover { opacity: .88; }
+
+  /* ───────────────── MAIN CONTENT ───────────────── */
+  .main {
+    margin-left: var(--sidebar-width);
+    flex: 1;
+    padding: 28px 28px 40px;
+    min-height: 100vh;
+    min-width: 0;
+    overflow-x: hidden;
+    max-width: calc(100vw - var(--sidebar-width));
+  }
+
+  /* ───────────────── TOP BAR ───────────────── */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .topbar-left .greeting {
+    font-size: 14px; color: var(--text-muted);
+    display: flex; align-items: center; gap: 5px;
+  }
+  .topbar-left .username {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--text-main);
+  }
+  .topbar-right {
+    display: flex; align-items: center; gap: 14px;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+  .search-bar {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 24px;
+    padding: 8px 16px;
+    width: 220px;
+    max-width: 100%;
+  }
+  .search-bar input {
+    border: none; outline: none;
+    font-size: 13px; background: transparent;
+    color: var(--text-main); width: 100%;
+    font-family: 'Nunito', sans-serif;
+  }
+  .search-bar input::placeholder { color: #b0bec5; }
+
+  .profile-link {
+    display: block;
+    width: 42px; height: 42px; border-radius: 50%;
+    overflow: hidden; position: relative;
+    border: 2px solid var(--green);
+    flex-shrink: 0;
+  }
+  .profile-link img { width: 100%; height: 100%; object-fit: cover; }
+  .profile-link .online-dot {
+    position: absolute; bottom: 2px; right: 2px;
+    width: 10px; height: 10px;
+    background: var(--green);
+    border-radius: 50%;
+    border: 2px solid #fff;
+  }
+  .profile-avatar-placeholder {
+    width: 100%; height: 100%;
+    background: var(--primary-gradient);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700; color: #fff;
+  }
+
+  /* ───────────────── HERO BANNER ───────────────── */
+  .hero-banner {
+    background: linear-gradient(120deg, #0d1b4b 0%, #1a3a7c 45%, #0e6e47 100%);
+    border-radius: 18px;
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 28px;
+    min-height: 160px;
+  }
+  .hero-text h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px; font-weight: 800; color: #fff;
+    line-height: 1.2;
+  }
+  .hero-text h2 span { color: var(--green); }
+  .hero-text p {
+    color: rgba(255,255,255,.82);
+    font-size: 14px; margin-top: 8px; line-height: 1.6;
+  }
+  .hero-visual {
+    position: relative;
+    display: flex; align-items: center;
+  }
+  .hero-img-placeholder {
+    width: 120px; height: 100px;
+    background: rgba(255,255,255,.08);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+  }
+  .hero-bubble {
+    position: absolute;
+    background: rgba(255,255,255,.18);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(6px);
+  }
+  .hero-bubble.b1 { width: 46px; height: 46px; top: -10px; right: -20px; }
+  .hero-bubble.b2 { width: 38px; height: 38px; bottom: -6px; right: -40px; }
+  .hero-dots {
+    display: flex; gap: 6px;
+    position: absolute; bottom: 14px; left: 50%;
+    transform: translateX(-50%);
+  }
+  .hero-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(255,255,255,.35);
+  }
+  .hero-dot.active { background: #fff; width: 20px; border-radius: 4px; }
+  .hero-banner img.hero-cap {
+    width: 140px; height: auto; object-fit: contain;
+  }
+
+  /* ───────────────── SECTION TITLE ───────────────── */
+  .section-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px;
+  }
+  .section-header h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px; font-weight: 700; color: var(--text-main);
+  }
+  .voir-tout {
+    font-size: 13px; font-weight: 700;
+    color: var(--green); text-decoration: none;
+    transition: opacity .18s;
+  }
+  .voir-tout:hover { opacity: .7; }
+
+  /* ───────────────── QUICK ACTIONS ───────────────── */
+  .quick-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+  .qa-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 22px 14px 18px;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 10px;
+    text-decoration: none;
+    color: var(--text-main);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow .2s, transform .2s;
+    border: 1.5px solid transparent;
+  }
+  .qa-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    border-color: var(--border);
+  }
+  .qa-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qa-icon.green { background: #d1fae5; }
+  .qa-icon.blue { background: #dbeafe; }
+  .qa-icon.purple { background: #ede9fe; }
+  .qa-icon.orange { background: #fef3c7; }
+  .qa-card span {
+    font-size: 13px; font-weight: 700;
+    text-align: center; color: var(--text-main);
+    line-height: 1.3;
+  }
+
+  /* ───────────────── FILIERES ───────────────── */
+  .filieres-scroll-wrap {
+    overflow-x: hidden;
+    padding-bottom: 8px;
+    margin-bottom: 30px;
+    scrollbar-width: thin;
+    scrollbar-color: #c7d2fe transparent;
+  }
+  .filieres-scroll-wrap::-webkit-scrollbar { height: 5px; }
+  .filieres-scroll-wrap::-webkit-scrollbar-thumb { background: #c7d2fe; border-radius: 4px; }
+
+  .filieres-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+    width: 100%;
+  }
+
+  .filiere-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px 16px 14px;
+    width: 100%;
+    flex-shrink: 0;
+    text-decoration: none;
+    color: var(--text-main);
+    box-shadow: var(--shadow-sm);
+    border-top: 4px solid transparent;
+    transition: box-shadow .2s, transform .2s;
+    display: block;
+  }
+  .filiere-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .filiere-card.c1 { border-color: #10b981; }
+  .filiere-card.c2 { border-color: #3b82f6; }
+  .filiere-card.c3 { border-color: #8b5cf6; }
+  .filiere-card.c4 { border-color: #f59e0b; }
+  .filiere-card.c5 { border-color: #ef4444; }
+  .filiere-card.c6 { border-color: #06b6d4; }
+  .filiere-card.c7 { border-color: #ec4899; }
+  .filiere-card.c8 { border-color: #14b8a6; }
+  .filiere-card.c9 { border-color: #a855f7; }
+  .filiere-card.c10 { border-color: #f97316; }
+
+  .filiere-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 8px;
+  }
+  .filiere-icon.gi { background: #d1fae5; }
+  .filiere-icon.med { background: #dbeafe; }
+  .filiere-icon.dr { background: #ede9fe; }
+  .filiere-icon.eco { background: #fef3c7; }
+  .filiere-icon.archi { background: #fee2e2; }
+  .filiere-icon.info { background: #cffafe; }
+  .filiere-icon.psy { background: #fce7f3; }
+  .filiere-icon.bio { background: #d1fae5; }
+  .filiere-icon.hist { background: #f3e8ff; }
+  .filiere-icon.math { background: #ffedd5; }
+
+  .filiere-card h4 {
+    font-size: 13px; font-weight: 700;
+    margin-bottom: 3px; line-height: 1.3;
+  }
+  .filiere-card .membre-count {
+    font-size: 11px; color: var(--text-muted); margin-bottom: 8px;
+  }
+  .filiere-avatars {
+    display: flex; align-items: center; gap: 0;
+  }
+  .avatar-mini {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--primary-gradient);
+    border: 2px solid #fff;
+    margin-left: -6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8px; font-weight: 700; color: #fff;
+    overflow: hidden;
+  }
+  .avatar-mini:first-child { margin-left: 0; }
+  .avatar-mini.more {
+    background: #e2e8f0;
+    color: var(--text-muted);
+    font-size: 9px;
+  }
+
+  /* ───────────────── DISCUSSIONS ───────────────── */
+  .discussions-list {
+    display: flex; flex-direction: column; gap: 2px;
+    margin-bottom: 28px;
+  }
+  .disc-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none; color: var(--text-main);
+    transition: background .15s;
+    border-radius: 8px;
+  }
+  .disc-item:hover { background: #f8faff; }
+  .disc-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 17px;
+  }
+  .disc-avatar.gi { background: #d1fae5; }
+  .disc-avatar.med { background: #dbeafe; }
+  .disc-avatar.dr { background: #ede9fe; }
+  .disc-avatar.eco { background: #fef3c7; }
+
+  .disc-info { flex: 1; }
+  .disc-info h4 { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+  .disc-info p { font-size: 11px; color: var(--text-muted); }
+
+  .disc-meta {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 5px;
+  }
+  .disc-time { font-size: 11px; color: var(--text-muted); }
+  .disc-count {
+    width: 22px; height: 22px; border-radius: 50%;
+    font-size: 11px; font-weight: 700; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .disc-count.green { background: var(--green); }
+  .disc-count.blue { background: var(--primary); }
+  .disc-count.purple { background: #8b5cf6; }
+  .disc-count.orange { background: #f59e0b; }
+
+  /* ───────────────── QUOTE CARD ───────────────── */
+  .quote-card {
+    background: linear-gradient(135deg, #f0fdf9 0%, #e0f2fe 100%);
+    border-radius: 18px;
+    padding: 28px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px;
+  }
+  .quote-left { flex: 1; }
+  .quote-mark {
+    font-size: 42px; font-weight: 800;
+    color: var(--green); line-height: 1; margin-bottom: 4px;
+  }
+  .quote-left p {
+    font-size: 15px; font-weight: 600;
+    color: var(--text-main); line-height: 1.6;
+  }
+  .quote-left .quote-author {
+    font-size: 14px; font-weight: 700;
+    color: var(--green); margin-top: 10px;
+  }
+  .quote-img {
+    width: 130px; height: 110px; object-fit: contain;
+    flex-shrink: 0;
+  }
+  .quote-img-placeholder {
+    width: 120px; height: 100px;
+    background: linear-gradient(135deg, #fbbf24, #34d399);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px; flex-shrink: 0;
+  }
+
+  /* ───────────────── MOBILE TOGGLE ───────────────── */
+  .menu-toggle {
+    display: none;
+    position: fixed; top: 14px; left: 14px; z-index: 200;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    width: 42px; height: 42px;
+    align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: var(--shadow-sm);
+    flex-direction: column; gap: 5px; padding: 10px;
+  }
+  .menu-toggle span {
+    display: block; width: 100%; height: 2px;
+    background: var(--navy); border-radius: 2px;
+    transition: .3s;
+  }
+
+  /* ───────────────── RESPONSIVE ───────────────── */
+  @media (max-width: 900px) {
+    .sidebar {
+      transform: translateX(-100%);
+      position: fixed;
+      top: 0; left: 0;
+      min-height: unset;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      padding-bottom: 20px;
+    }
+    .sidebar .sidebar-cta { display: none; }
+    .sidebar > img { display: none !important; }
+    .sidebar-nav { flex: unset; }
+    .sidebar.open {
+      transform: translateX(0);
+      box-shadow: 4px 0 24px rgba(0,0,0,.15);
+      position: fixed;
+    }
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+    }
+    .main {
+      margin-left: 0;
+      padding: 16px 16px 32px;
+      max-width: 100vw;
+      position: relative;
+    }
+    .topbar {
+      position: relative;
+      top: unset;
+      left: unset;
+      right: unset;
+      margin-bottom: 20px;
+      padding-left: 54px;
+      z-index: auto;
+    }
+    .menu-toggle { display: flex; }
+    .quick-actions { grid-template-columns: repeat(2, 1fr); }
+    .hero-text h2 { font-size: 20px; }
+    .hero-banner { padding: 22px 18px; }
+    .topbar-left .username { font-size: 18px; }
+    .search-bar { width: 140px; }
+    .quote-card { flex-direction: column; display: flex; height: 9rem; }
+  }
+
+  @media (max-width: 480px) {
+    .quick-actions { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .hero-visual { display: flex; }
+    .hero-cap { width: 90px; }
+    .hero-bubble.b1 { width: 34px; height: 34px; top: -8px; right: -10px; }
+    .hero-bubble.b2 { width: 28px; height: 28px; bottom: -4px; right: -24px; }
+    .search-bar { display: none; }
+    .main { padding: 16px 12px 28px; }
+    .sidebar {
+      position: absolute;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Mobile overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Mobile menu toggle -->
+<button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- ═══════════════ SIDEBAR ═══════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <!-- LOGO IMAGE – remplace le src par le chemin de logoo.png -->
+    <img src="logoo.png" alt="Nexora Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <div class="logo-placeholder" style="display:none">N</div>
+    <div class="sidebar-logo-sub">La communauté universitaire moderne.</div>
+  </div>
+
+  <ul class="sidebar-nav" id="sidebarNav">
+    <li>
+      <a href="index.html" class="active">
+        <!-- Home icon -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Accueil
+      </a>
+    </li>
+    <li>
+      <a href="filieres.html">
+        <!-- Graduation cap -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2.21 3.58 4 8 4s8-1.79 8-4v-5"/></svg>
+        Nos Filières
+      </a>
+    </li>
+    <li>
+      <a href="groupe-informatique-tech.html">
+        <!-- Chat icon -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Discussions
+      </a>
+    </li>
+    <li>
+      <a href="documents.html">
+        <!-- Document icon -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Documents
+      </a>
+    </li>
+    <li>
+      <a href="profil.html">
+        <!-- User -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Mon Profil
+      </a>
+    </li>
+    <li>
+      <a href="parametres.html">
+        <!-- Settings -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Paramètres
+      </a>
+    </li>
+    <li>
+      <a href="feedback.html">
+        <!-- Star / feedback -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Feedback
+      </a>
+    </li>
+    <li>
+      <a href="apropos.html">
+        <!-- Info -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        À propos
+      </a>
+    </li>
+    <li>
+      <a href="connexion.html">
+        <!-- Info -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M20.59 22C20.59 18.13 16.74 15 12 15C7.26 15 3.41 18.13 3.41 22" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        Connexion
+      </a>
+    </li>
+  </ul>
+
+  <!-- Image juste après À propos -->
+  <img src="deux.png" alt="Étudiants Nexora" style="width:100%;border-radius:12px;margin-top:1rem;display:block;object-fit:cover;" onerror="this.style.display='none'">
+
+  <!-- Message accrocheur en bas -->
+  <div class="sidebar-cta">
+    <div style="font-size:22px;margin-bottom:6px;">🚀</div>
+    <h4>Ta réussite<br>commence ici.</h4>
+    <p>Rejoins des milliers d'étudiants qui apprennent, s'entraident et progressent ensemble chaque jour sur Nexora.</p>
+    <div style="border-top:1px solid rgba(255,255,255,.25);margin:10px 0 12px;"></div>
+    <div style="font-size:11px;font-weight:700;opacity:.95;letter-spacing:.4px;margin-bottom:10px;">✨ Partage · Entraide · Excellence</div>
+    <a href="filieres.html">Rejoindre maintenant &rarr;</a>
+  </div>
+</aside>
+
+<!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+<main class="main">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="greeting">Bonjour 👋</div>
+      <!-- JS: replace innerText to set dynamic username -->
+      <div class="username" id="username">Melachio Tiwa</div>
+    </div>
+    <div class="topbar-right">
+      <div class="search-bar">
+        <input type="text" placeholder="Rechercher...">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <a href="profil.html" class="profile-link">
+        <div class="profile-avatar-placeholder">MT</div>
+        <span class="online-dot"></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- HERO BANNER -->
+  <div class="hero-banner">
+    <div class="hero-text">
+      <h2>Bienvenue sur<br><span>Nexora</span> !</h2>
+      <p>Votre espace d'échange, d'entraide<br>et de réussite universitaire.</p>
+    </div>
+    <div class="hero-visual">
+      <!-- Banner image – replace src with Capture_d_écran_2026-05-13_111832.png or acceuil.png banner -->
+      <img class="hero-cap" src="Capture_d_écran_2026-05-13_111832.png" alt="Nexora banner" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="hero-img-placeholder" style="display:none">🎓</div>
+      <div class="hero-bubble b1">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <div class="hero-bubble b2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- QUICK ACTIONS -->
+  <div class="section-header">
+    <h3>Actions rapides</h3>
+  </div>
+  <div class="quick-actions">
+    <a href="groupe-arts-design.html" class="qa-card">
+      <div class="qa-icon green">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+      <span> Discussion</span>
+    </a>
+    <a href="filieres.html" class="qa-card">
+      <div class="qa-icon blue">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <span>Nos filières</span>
+    </a>
+    <a href="documents.html" class="qa-card">
+      <div class="qa-icon purple">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+      </div>
+      <span>Documents</span>
+    </a>
+    <a href="evenements.html" class="qa-card">
+      <div class="qa-icon orange">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <span>Événements</span>
+    </a>
+  </div>
+
+  <!-- MES FILIÈRES -->
+  <div class="section-header">
+    <h3>Nos filières</h3>
+    <a href="filieres.html" class="voir-tout">Voir tout</a>
+  </div>
+  <div class="filieres-scroll-wrap">
+    <div class="filieres-row">
+
+      <a href="groupe-informatique-tech.html" class="filiere-card c1">
+        <div class="filiere-icon gi">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h4 style="color:#10b981">Informatique & Technologies</h4>
+        <p class="membre-count">∞ membres</p>
+        <div class="filiere-avatars">
+          <div class="avatar-mini">G</div>
+          <div class="avatar-mini">A</div>
+          <div class="avatar-mini">B</div>
+          <div class="avatar-mini more">+∞</div>
+        </div>
+      </a>
+
+      <a href="groupe-sante-medecine.html" class="filiere-card c2">
+        <div class="filiere-icon med">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h4 style="color:#3b82f6">Santé & Médecine</h4>
+        <p class="membre-count">∞ membres</p>
+        <div class="filiere-avatars">
+          <div class="avatar-mini">S</div>
+          <div class="avatar-mini">R</div>
+          <div class="avatar-mini">M</div>
+          <div class="avatar-mini more">+∞</div>
+        </div>
+      </a>
+
+      <a href="groupe-business-gestion.html" class="filiere-card c3">
+        <div class="filiere-icon dr">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+        </div>
+        <h4 style="color:#8b5cf6">Business & Gestion</h4>
+        <p class="membre-count">∞ membres</p>
+        <div class="filiere-avatars">
+          <div class="avatar-mini">E</div>
+          <div class="avatar-mini">L</div>
+          <div class="avatar-mini">K</div>
+          <div class="avatar-mini more">+∞</div>
+        </div>
+      </a>
+
+      <a href="groupe-droit-sciences-po.html" class="filiere-card c4">
+        <div class="filiere-icon eco">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h4 style="color:#f59e0b">Droit & Sciences Politiques</h4>
+        <p class="membre-count">∞ membres</p>
+        <div class="filiere-avatars">
+          <div class="avatar-mini">J</div>
+          <div class="avatar-mini">P</div>
+          <div class="avatar-mini more">+∞</div>
+        </div>
+      </a>
+
+      <a href="groupe-communication-medias.html" class="filiere-card c5">
+        <div class="filiere-icon info">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </div>
+        <h4 style="color:#ef4444">Communication & Médias</h4>
+        <p class="membre-count">∞ membres</p>
+        <div class="filiere-avatars">
+          <div class="avatar-mini">T</div>
+          <div class="avatar-mini">N</div>
+          <div class="avatar-mini more">+∞</div>
+        </div>
+      </a>
+
+      <a href="groupe-genie-industrie.html" class="filiere-card c6">
+        <div class="filiere-icon math">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 0 1 21 12a10 10 0 0 1-2.93 7.07M4.93 4.93A10 10 0 0 0 3 12a10 10 0 0 0 2.93 7.07"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+        </div>
+        <h4 style="color:#06b6d4">Génie & Industrie</h4>
+        <p class="membre-count">∞ membres</p>
+        <div class="filiere-avatars">
+          <div class="avatar-mini">Q</div>
+          <div class="avatar-mini">X</div>
+          <div class="avatar-mini more">+∞</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- DISCUSSIONS RÉCENTES -->
+  <div class="section-header">
+    <h3>A vénir</h3>
+    <a href="evenements.html" class="voir-tout">Voir tout</a>
+  </div>
+  <div style="margin-bottom: 28px;">
+    <img src="top.png" alt="Top Étudiant – Bientôt sur Nexora" style="width:100%;border-radius:18px;display:block;object-fit:contain;height:auto;max-width:100%;background:#000;">
+  </div>
+
+  <!-- QUOTE CARD -->
+  <div class="quote-card">
+    <div class="quote-left">
+      <div class="quote-mark">"</div>
+      <p>La réussite est la somme de petits efforts,<br>répétés jour après jour.</p>
+      <div class="quote-author">— Nexora</div>
+    </div>
+    <!-- Replace src with file_000000008d1c722faacca68365a81ea6.png -->
+   
+</main>
+
+<!-- ═══════════════ JAVASCRIPT ═══════════════ -->
+<script>
+  // ── 1. Mobile sidebar toggle ──────────────────────────────────────────────
+  const menuToggle = document.getElementById('menuToggle');
+  const sidebar    = document.getElementById('sidebar');
+  const overlay    = document.getElementById('sidebarOverlay');
+
+  menuToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('open');
+  });
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+  });
+
+  // ── 2. Active nav link highlight ─────────────────────────────────────────
+  const navLinks = document.querySelectorAll('#sidebarNav a');
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>

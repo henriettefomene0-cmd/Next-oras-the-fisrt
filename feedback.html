@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA - Feedback</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="feedback.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="feedback-title">
+                <h1>Feedback</h1>
+                <p class="avis">Ton avis nous aide à améliorer Nexora 💜</p>
+            </div>
+            <div class="deux-icone">
+                <div class="sparkle s1">+</div>
+                <div class="sparkle s2">+</div>
+                <div class="sparkle s3">+</div>
+                <div class="sparkle s4">+</div>
+                <div class="sparkle s4">+</div>
+                <div class="sparkle s4">+</div>
+                <div class="sparkle s4">+</div>
+                <svg width="130" height="110" viewBox="0 0 130 110" fill="none">
+                    <!-- Message vert (derrière) -->
+                    <path d="M52 10C29 10 10 26 10 46C10 66 31 82 52 82H57L73 88L69 76C82 70 94 58 94 43C94 25 75 10 52 10Z"
+                        fill="#00C853"/>
+                    <circle cx="38" cy="46" r="4" fill="white"/>
+                    <circle cx="52" cy="46" r="4" fill="white"/>
+                    <circle cx="66" cy="46" r="4" fill="white"/>
+
+                    <!-- Message violet (devant) -->
+                    <path d="M80 36C99 36 114 50 114 67C114 84 99 98 80 98H75L62 108L66 92C54 86 46 76 46 64C46 49 61 36 80 36Z"
+                        fill="#7C3AED"/>
+                    <circle cx="70" cy="67" r="4" fill="white"/>
+                    <circle cx="83" cy="67" r="4" fill="white"/>
+                    <circle cx="96" cy="67" r="4" fill="white"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <div class="debut">
+            <div class="icone-bubble">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                        stroke="#7C3AED" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="debut-text">
+                <h4>Envoyer un feedback</h4>
+                <p class="merci">Partage tes idées, signale un problème<br>ou propose une amélioration.</p>
+            </div>
+        </div>
+
+        <hr class="separateur">
+
+        <form>
+
+            <p class="typede-feedback">Type de feedback</p>
+
+            <div class="typefeedback">
+
+                <!-- BUG -->
+                <label class="typefeed" for="bug">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" class="icon-bug">
+                        <path d="M9 9H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M10 5L8 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M14 5L16 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <rect x="7" y="7" width="10" height="12" rx="5" stroke="currentColor" stroke-width="2"/>
+                        <path d="M4 10H7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M17 10H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M4 14H7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M17 14H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span class="feed-label">Signaler un bug</span>
+                    <input type="radio" id="bug" name="feedback-type" value="bug">
+                    <span class="custom-radio"></span>
+                </label>
+
+                <!-- SUGGESTION -->
+                <label class="typefeed selected" for="suggestion">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" class="icon-suggestion">
+                        <path d="M9 18H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M10 22H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M12 2C8.686 2 6 4.686 6 8C6 10.216 7.206 12.154 9 13.197V15C9 15.552 9.448 16 10 16H14C14.552 16 15 15.552 15 15V13.197C16.794 12.154 18 10.216 18 8C18 4.686 15.314 2 12 2Z"
+                            stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="feed-label">Suggestion</span>
+                    <input type="radio" id="suggestion" name="feedback-type" value="suggestion" checked>
+                    <span class="custom-radio"></span>
+                </label>
+
+                <!-- AVIS -->
+                <label class="typefeed" for="avis">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" class="icon-avis">
+                        <path d="M12 3L14.9 8.86L21 9.75L16.5 14.14L17.56 20.25L12 17.33L6.44 20.25L7.5 14.14L3 9.75L9.1 8.86L12 3Z"
+                            stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="feed-label">Avis général</span>
+                    <input type="radio" id="avis" name="feedback-type" value="avis">
+                    <span class="custom-radio"></span>
+                </label>
+
+            </div>
+
+            <!-- MESSAGE -->
+            <label for="message" class="message-label">Ton message</label>
+            <div class="textarea-wrapper">
+                <textarea
+                    id="message"
+                    placeholder="Décris ton idée ou ton problème ici..."
+                    rows="5"
+                    maxlength="500"></textarea>
+                <span class="compteur">0 / 500</span>
+            </div>
+
+            <!-- IMAGE -->
+            <p class="message-capture">Ajouter une capture d'écran <span class="option">(optionnel)</span></p>
+
+            <div class="capture">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" class="upload-icon">
+                    <path d="M12 16V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M9 11L12 8L15 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M20 16.5C20 18.9853 17.9853 21 15.5 21H7C4.23858 21 2 18.7614 2 16C2 13.4003 3.98398 11.264 6.52 11.023C6.84 7.608 9.718 5 13.2 5C16.866 5 19.857 7.988 20 11.62C21.182 12.351 22 13.657 22 15.15C22 15.61 21.92 16.05 21.77 16.46"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div class="capture-text">
+                    <span class="ici-pour-ajouter">Clique pour ajouter une image</span>
+                    <span class="capture-sub">PNG, JPG jusqu'à 5 Mo</span>
+                </div>
+                <input type="file" id="file-upload" accept=".png,.jpg,.jpeg" hidden>
+            </div>
+
+            <!-- BOUTON -->
+            <button type="submit" class="envoyer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M22 2L11 13" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+                </svg>
+                <span class="send">Envoyer le feedback</span>
+            </button>
+
+        </form>
+
+        <p class="confidentialite">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="11" width="18" height="11" rx="2" stroke="#888" stroke-width="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Ton feedback est privé et utilisé uniquement pour améliorer Nexora.
+        </p>
+
+    </main>
+
+<script>
+// Compteur textarea
+const textarea = document.getElementById("message");
+const compteur = document.querySelector(".compteur");
+textarea.addEventListener("input", () => {
+    compteur.textContent = textarea.value.length + " / 500";
+});
+
+// Click zone capture
+const capture = document.querySelector(".capture");
+const fileInput = document.getElementById("file-upload");
+capture.addEventListener("click", () => fileInput.click());
+
+// Radio labels sync
+const radios = document.querySelectorAll("input[type=radio]");
+radios.forEach(r => {
+    r.addEventListener("change", () => {
+        document.querySelectorAll(".typefeed").forEach(t => t.classList.remove("selected"));
+        if (r.checked) r.closest(".typefeed").classList.add("selected");
+    });
+});
+</script>
+</body>
+</html>

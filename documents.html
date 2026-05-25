@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora – Documents</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #2563eb;
+    --green: #10b981;
+    --navy: #0f172a;
+    --white: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f0f4ff;
+    --radius: 14px;
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { overflow-x: hidden; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 24px 18px 48px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .topbar h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+  .topbar-actions { display: flex; align-items: center; gap: 30px; padding: 1px;}
+
+  .btn-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--green);
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    padding: 10px 18px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity .18s;
+  }
+  .btn-add:hover { opacity: .88; }
+  .btn-add svg { flex-shrink: 0; }
+
+  .btn-filter {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* ── SEARCH ── */
+  .search-wrap {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    margin-bottom: 18px;
+  }
+  .search-wrap input {
+    border: none; outline: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    color: var(--text-main);
+    background: transparent;
+    width: 100%;
+  }
+  .search-wrap input::placeholder { color: #b0bec5; }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .tab {
+    padding: 7px 16px;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    background: var(--white);
+    color: var(--text-muted);
+    transition: all .18s;
+  }
+  .tab.active {
+    background: var(--primary);
+    color: #fff;
+  }
+  .tab:not(.active):hover { border-color: var(--border); }
+
+  /* ── SECTION TITLE ── */
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .section-header h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+  .voir-tout {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    text-decoration: none;
+  }
+
+  /* ── ACCÈS RAPIDE GRID ── */
+  .acces-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 420px) {
+    .acces-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .acces-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 16px 12px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .acces-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .acces-icon.purple { background: #ede9fe; }
+  .acces-icon.green  { background: #d1fae5; }
+  .acces-icon.orange { background: #fef3c7; }
+  .acces-icon.violet { background: #f3e8ff; }
+
+  .acces-nb {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1;
+  }
+  .acces-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* ── RECENTS LIST ── */
+  .recents-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .doc-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    transition: background .15s;
+  }
+  .doc-item:last-child { border-bottom: none; }
+  .doc-item:hover { background: #f8faff; }
+
+  .doc-thumb {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: .3px;
+  }
+  .doc-thumb.pdf  { background: #ef4444; }
+  .doc-thumb.docx { background: #3b82f6; }
+  .doc-thumb.pptx { background: #f97316; }
+  .doc-thumb.xlsx { background: #10b981; }
+
+  .doc-info { flex: 1; min-width: 0; }
+  .doc-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .doc-meta {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .doc-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .doc-btn {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: #f0fdf4;
+    border: none;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background .15s;
+    text-decoration: none;
+  }
+  .doc-btn:hover { background: #dcfce7; }
+  .doc-btn.more { background: transparent; }
+  .doc-btn.more:hover { background: var(--border); }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+  }
+  .empty-state svg { opacity: .35; margin-bottom: 12px; }
+  .empty-state p { font-size: 13px; }
+
+  /* ── DOSSIERS GRID ── */
+  .dossiers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 420px) {
+    .dossiers-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .dossier-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 16px 12px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    cursor: pointer;
+    transition: box-shadow .18s;
+    text-decoration: none;
+  }
+  .dossier-card:hover { box-shadow: var(--shadow-sm); }
+
+  .folder-icon {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 2px;
+  }
+  .folder-icon.purple { background: #ede9fe; }
+  .folder-icon.green  { background: #d1fae5; }
+  .folder-icon.orange { background: #fef3c7; }
+  .folder-icon.violet { background: #f3e8ff; }
+
+  .dossier-name {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+  .dossier-count {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* ── UPLOAD HIDDEN INPUT ── */
+  #fileInput { display: none; }
+</style>
+</head>
+<body>
+
+<input type="file" id="fileInput" accept=".pdf,.docx,.pptx,.xlsx" multiple>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <h1>Documents</h1>
+  <div class="topbar-actions">
+    <label for="fileInput" class="btn-add">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Ajouter un document
+    </label>
+    <button class="btn-filter" aria-label="Filtrer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b0bec5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+  <input type="text" placeholder="Rechercher un document..." id="searchInput">
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" onclick="filterTab(this,'Tous')">Tous</button>
+  <button class="tab" onclick="filterTab(this,'Cours')">Cours</button>
+  <button class="tab" onclick="filterTab(this,'Devoirs')">Devoirs</button>
+  <button class="tab" onclick="filterTab(this,'Examens')">Examens</button>
+  <button class="tab" onclick="filterTab(this,'Projets')">Projets</button>
+  <button class="tab" onclick="filterTab(this,'Autres')">Autres</button>
+</div>
+
+<!-- ACCÈS RAPIDE -->
+<div class="section-header">
+  <h2>Accès rapide</h2>
+</div>
+<div class="acces-grid">
+  <div class="acces-card">
+    <div class="acces-icon purple">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    </div>
+    <div class="acces-nb" id="nb-total">NB</div>
+    <div class="acces-label">Tous les documents</div>
+  </div>
+  <div class="acces-card">
+    <div class="acces-icon green">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+    </div>
+    <div class="acces-nb" id="nb-cours">NB</div>
+    <div class="acces-label">Cours</div>
+  </div>
+  <div class="acces-card">
+    <div class="acces-icon orange">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="15" x2="12" y2="15"/></svg>
+    </div>
+    <div class="acces-nb" id="nb-devoirs">NB</div>
+    <div class="acces-label">Devoirs</div>
+  </div>
+  <div class="acces-card">
+    <div class="acces-icon violet">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+    </div>
+    <div class="acces-nb" id="nb-examens">NB</div>
+    <div class="acces-label">Examens</div>
+  </div>
+</div>
+
+<!-- RÉCENTS -->
+<div class="section-header">
+  <h2>Récents</h2>
+  <a href="#" class="voir-tout">Voir tout &rsaquo;</a>
+</div>
+<div class="recents-card" id="recentsList">
+  <div class="empty-state">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <p>Aucun document pour l'instant.<br>Ajoute ton premier fichier !</p>
+  </div>
+</div>
+
+<!-- DOSSIERS -->
+<div class="section-header" style="margin-top:4px;">
+  <h2>Dossiers</h2>
+  <a href="#" class="voir-tout">Voir tout &rsaquo;</a>
+</div>
+<div class="dossiers-grid">
+  <a href="#" class="dossier-card" onclick="filterTab(document.querySelector('.tab:nth-child(2)'),'Cours');return false;">
+    <div class="folder-icon purple">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+    </div>
+    <div class="dossier-name">Cours</div>
+    <div class="dossier-count" id="folder-cours">NB documents</div>
+  </a>
+  <a href="#" class="dossier-card" onclick="filterTab(document.querySelector('.tab:nth-child(3)'),'Devoirs');return false;">
+    <div class="folder-icon green">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+    </div>
+    <div class="dossier-name">Devoirs</div>
+    <div class="dossier-count" id="folder-devoirs">NB documents</div>
+  </a>
+  <a href="#" class="dossier-card" onclick="filterTab(document.querySelector('.tab:nth-child(4)'),'Examens');return false;">
+    <div class="folder-icon orange">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+    </div>
+    <div class="dossier-name">Examens</div>
+    <div class="dossier-count" id="folder-examens">NB documents</div>
+  </a>
+  <a href="#" class="dossier-card" onclick="filterTab(document.querySelector('.tab:nth-child(5)'),'Projets');return false;">
+    <div class="folder-icon violet">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+    </div>
+    <div class="dossier-name">Projets</div>
+    <div class="dossier-count" id="folder-projets">NB documents</div>
+  </a>
+</div>
+
+<script>
+  var docs = [];
+  var currentTab = 'Tous';
+
+  function extType(name) {
+    var e = name.split('.').pop().toLowerCase();
+    if (e === 'pdf') return 'pdf';
+    if (e === 'docx' || e === 'doc') return 'docx';
+    if (e === 'pptx' || e === 'ppt') return 'pptx';
+    if (e === 'xlsx' || e === 'xls') return 'xlsx';
+    return 'pdf';
+  }
+
+  function extLabel(type) {
+    return type.toUpperCase();
+  }
+
+  function catFromName(name) {
+    var n = name.toLowerCase();
+    if (n.includes('cours') || n.includes('cm') || n.includes('td')) return 'Cours';
+    if (n.includes('devoir') || n.includes('dm') || n.includes('tp')) return 'Devoirs';
+    if (n.includes('examen') || n.includes('exam') || n.includes('partiel')) return 'Examens';
+    if (n.includes('projet')) return 'Projets';
+    return 'Autres';
+  }
+
+  function formatDate(d) {
+    var months = ['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Aoû','Sep','Oct','Nov','Déc'];
+    return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  function updateCounts() {
+    var total = docs.length;
+    var cours = docs.filter(function(d){return d.cat==='Cours';}).length;
+    var devoirs = docs.filter(function(d){return d.cat==='Devoirs';}).length;
+    var examens = docs.filter(function(d){return d.cat==='Examens';}).length;
+    var projets = docs.filter(function(d){return d.cat==='Projets';}).length;
+
+    document.getElementById('nb-total').textContent = total || 'NB';
+    document.getElementById('nb-cours').textContent = cours || 'NB';
+    document.getElementById('nb-devoirs').textContent = devoirs || 'NB';
+    document.getElementById('nb-examens').textContent = examens || 'NB';
+    document.getElementById('folder-cours').textContent = cours + ' document' + (cours !== 1 ? 's' : '');
+    document.getElementById('folder-devoirs').textContent = devoirs + ' document' + (devoirs !== 1 ? 's' : '');
+    document.getElementById('folder-examens').textContent = examens + ' document' + (examens !== 1 ? 's' : '');
+    document.getElementById('folder-projets').textContent = projets + ' document' + (projets !== 1 ? 's' : '');
+  }
+
+  function renderList() {
+    var list = document.getElementById('recentsList');
+    var q = document.getElementById('searchInput').value.toLowerCase();
+    var filtered = docs.filter(function(d) {
+      var matchTab = currentTab === 'Tous' || d.cat === currentTab;
+      var matchSearch = d.name.toLowerCase().includes(q);
+      return matchTab && matchSearch;
+    });
+
+    var shown = filtered.slice(0, 4);
+
+    if (shown.length === 0) {
+      list.innerHTML = '<div class="empty-state">'
+        + '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>'
+        + '<p>Aucun document trouvé.<br>Ajoute ton premier fichier !</p></div>';
+      return;
+    }
+
+    list.innerHTML = shown.map(function(d) {
+      return '<div class="doc-item" data-id="' + d.id + '">'
+        + '<div class="doc-thumb ' + d.type + '">' + extLabel(d.type) + '</div>'
+        + '<div class="doc-info">'
+        +   '<div class="doc-name">' + d.name + '</div>'
+        +   '<div class="doc-meta">' + d.cat + ' &bull; Ajouté par Moi &bull; ' + d.date + '</div>'
+        + '</div>'
+        + '<div class="doc-actions">'
+        +   '<a href="' + d.url + '" download="' + d.name + '" class="doc-btn" title="Télécharger">'
+        +     '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'
+        +   '</a>'
+        +   '<button class="doc-btn more" onclick="removeDoc(' + d.id + ')" title="Supprimer">'
+        +     '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>'
+        +   '</button>'
+        + '</div>'
+        + '</div>';
+    }).join('');
+  }
+
+  function removeDoc(id) {
+    var d = docs.find(function(x){return x.id===id;});
+    if (d && d.url) URL.revokeObjectURL(d.url);
+    docs = docs.filter(function(x){return x.id!==id;});
+    updateCounts();
+    renderList();
+  }
+
+  function filterTab(btn, cat) {
+    document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+    btn.classList.add('active');
+    currentTab = cat;
+    renderList();
+  }
+
+  document.getElementById('fileInput').addEventListener('change', function(e) {
+    var files = Array.from(e.target.files);
+    files.forEach(function(file) {
+      var url = URL.createObjectURL(file);
+      docs.unshift({
+        id: Date.now() + Math.random(),
+        name: file.name,
+        type: extType(file.name),
+        cat: catFromName(file.name),
+        date: formatDate(new Date()),
+        url: url
+      });
+    });
+    e.target.value = '';
+    updateCounts();
+    renderList();
+  });
+
+  document.getElementById('searchInput').addEventListener('input', renderList);
+
+  updateCounts();
+  renderList();
+</script>
+
+</body>
+</html>

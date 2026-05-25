@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora – Paramètres</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #22c55e;
+      --green-dark: #16a34a;
+      --green-light: #dcfce7;
+      --green-bg: #f0fdf4;
+      --purple: #6c3de8;
+      --purple-light: #ede9fe;
+      --purple-bg: #f5f3ff;
+      --red: #ef4444;
+      --red-light: #fee2e2;
+      --red-bg: #fff5f5;
+      --navy: #1e293b;
+      --gray: #64748b;
+      --gray-light: #f8fafc;
+      --border: #e8edf5;
+      --white: #ffffff;
+      --bg: #f0f2f8;
+      --card-shadow: 0 2px 16px rgba(30, 41, 59, 0.07);
+      --radius: 16px;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      padding: 0 0 40px;
+    }
+
+    /* ---- TOP BAR ---- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 20px 16px;
+      background: var(--bg);
+    }
+
+    .topbar-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .topbar-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--purple-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .topbar-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .topbar-info { display: flex; flex-direction: column; }
+    .topbar-name { font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+    .topbar-handle { font-size: 0.78rem; color: var(--gray); }
+
+    /* ---- DIVIDER ---- */
+    .top-divider { height: 1px; background: var(--border); margin: 0 0 20px; }
+
+    .content { padding: 0 16px; max-width: 600px; margin: 0 auto; }
+
+    /* ---- SECTION HEADER ---- */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .section-icon.purple { background: var(--purple); }
+    .section-icon.green { background: var(--green); }
+    .section-icon.red { background: var(--red); }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .section-title.purple { color: var(--purple); }
+    .section-title.green { color: var(--green); }
+    .section-title.red { color: var(--red); }
+
+    /* ---- LIST CARD ---- */
+    .list-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 18px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .list-item:last-child { border-bottom: none; }
+    .list-item:hover { background: var(--gray-light); }
+
+    .item-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .item-icon.purple { background: var(--purple-bg); }
+    .item-icon.green { background: var(--green-bg); }
+    .item-icon.red { background: var(--red-light); }
+
+    .item-text { flex: 1; }
+    .item-label { font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+    .item-desc { font-size: 0.8rem; color: var(--gray); margin-top: 2px; }
+
+    .item-action { display: flex; align-items: center; }
+
+    .item-arrow {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ---- TOGGLE SWITCH ---- */
+    .toggle-wrap {
+      position: relative;
+      width: 52px;
+      height: 28px;
+    }
+
+    .toggle-wrap input[type="checkbox"] {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background 0.25s;
+    }
+
+    .toggle-slider::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+      transition: transform 0.25s;
+    }
+
+    .toggle-wrap input:checked + .toggle-slider { background: var(--green); }
+    .toggle-wrap input:checked + .toggle-slider::after { transform: translateX(24px); }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 480px) {
+      .topbar { padding: 16px 16px 12px; }
+      .content { padding: 0 12px; }
+      .list-item { padding: 16px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-title">Paramètres</div>
+    <div class="topbar-user">
+      <div class="topbar-avatar">
+        <!-- JS: document.getElementById('topbar-avatar-img').src = user.photo -->
+        <img id="topbar-avatar-img" src="" alt="Avatar" onerror="this.style.display='none'" />
+      </div>
+      <div class="topbar-info">
+        <!-- JS: document.getElementById('topbar-name').textContent = user.prenom + ' ' + user.nom -->
+        <div class="topbar-name" id="topbar-name">Prénom Nom</div>
+        <!-- JS: document.getElementById('topbar-handle').textContent = '@' + user.username -->
+        <div class="topbar-handle" id="topbar-handle">@username</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="top-divider"></div>
+
+  <div class="content">
+
+    <!-- COMPTE -->
+    <div class="section-header">
+      <div class="section-icon purple">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+          <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" stroke="white" stroke-width="2"/>
+          <path d="M20.59 22C20.59 18.13 16.74 15 12 15C7.26 15 3.41 18.13 3.41 22" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="section-title purple">Compte</div>
+    </div>
+
+    <div class="list-card">
+      <!-- Modifier username -->
+      <div class="list-item" id="btn-modifier-username">
+        <div class="item-icon purple">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" stroke="#6c3de8" stroke-width="2"/>
+            <path d="M20.59 22C20.59 18.13 16.74 15 12 15C7.26 15 3.41 18.13 3.41 22" stroke="#6c3de8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="item-text">
+          <div class="item-label">Modifier username</div>
+          <div class="item-desc">Change ton nom d'utilisateur</div>
+        </div>
+        <div class="item-action">
+          <div class="item-arrow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modifier téléphone -->
+      <div class="list-item" id="btn-modifier-telephone">
+        <div class="item-icon green">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M22 16.92V19.92C22.0011 20.4853 21.7654 21.0273 21.3524 21.4136C20.9393 21.7999 20.3855 22.0018 19.82 21.98C16.7428 21.6565 13.787 20.6069 11.19 18.92C8.77382 17.3846 6.72533 15.3361 5.18999 12.92C3.49997 10.3117 2.45013 7.34208 2.13 4.25C2.10888 3.6861 2.30894 3.13409 2.69399 2.72164C3.07905 2.30918 3.61715 2.07468 4.18 2.07H7.18C8.16426 2.06082 9.00016 2.76565 9.14 3.74C9.26898 4.6927 9.50395 5.62842 9.84 6.53C10.1041 7.20905 9.9224 7.97284 9.38 8.46L8.09 9.75C9.51355 12.2342 11.5758 14.2964 14.06 15.72L15.35 14.43C15.8372 13.8876 16.6009 13.7059 17.28 13.97C18.1901 14.306 19.1258 14.541 20.08 14.67C21.0669 14.8122 21.7787 15.6629 21.76 16.66L22 16.92Z" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="item-text">
+          <div class="item-label">Modifier téléphone</div>
+          <div class="item-desc">Change ton numéro de téléphone</div>
+        </div>
+        <div class="item-action">
+          <div class="item-arrow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Changer mot de passe -->
+      <div class="list-item" id="btn-changer-password">
+        <div class="item-icon purple">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="11" width="18" height="11" rx="3" stroke="#6c3de8" stroke-width="2"/>
+            <path d="M7 11V7C7 4.23858 9.23858 2 12 2C14.7614 2 17 4.23858 17 7V11" stroke="#6c3de8" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="16" r="1.5" fill="#6c3de8"/>
+          </svg>
+        </div>
+        <div class="item-text">
+          <div class="item-label">Changer mot de passe</div>
+          <div class="item-desc">Sécurise ton compte en changeant ton mot de passe</div>
+        </div>
+        <div class="item-action">
+          <div class="item-arrow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRÉFÉRENCES -->
+    <div class="section-header">
+      <div class="section-icon green">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13.73 21C13.5542 21.3031 13.3019 21.5547 12.9982 21.7295C12.6946 21.9044 12.3504 21.9965 12 21.9965C11.6496 21.9965 11.3054 21.9044 11.0018 21.7295C10.6982 21.5547 10.4458 21.3031 10.27 21" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="section-title green">Préférences</div>
+    </div>
+
+    <div class="list-card">
+      <!-- Notifications -->
+      <div class="list-item">
+        <div class="item-icon green">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13.73 21C13.5542 21.3031 13.3019 21.5547 12.9982 21.7295C12.6946 21.9044 12.3504 21.9965 12 21.9965C11.6496 21.9965 11.3054 21.9044 11.0018 21.7295C10.6982 21.5547 10.4458 21.3031 10.27 21" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="item-text">
+          <div class="item-label">Notifications</div>
+          <div class="item-desc">Active ou désactive les notifications</div>
+        </div>
+        <div class="item-action">
+          <label class="toggle-wrap">
+            <!-- JS: document.getElementById('toggle-notifs').checked = user.notificationsActive -->
+            <input type="checkbox" id="toggle-notifs" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- SESSION -->
+    <div class="section-header">
+      <div class="section-icon red">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+          <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16 17L21 12L16 7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M21 12H9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="section-title red">Session</div>
+    </div>
+
+    <div class="list-card">
+      <!-- Déconnexion -->
+      <div class="list-item" id="btn-deconnexion">
+        <div class="item-icon red">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 17L21 12L16 7" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 12H9" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="item-text">
+          <div class="item-label">Déconnexion</div>
+          <div class="item-desc">Se déconnecter de ton compte</div>
+        </div>
+        <div class="item-action">
+          <div class="item-arrow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

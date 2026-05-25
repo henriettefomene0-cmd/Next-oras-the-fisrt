@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora – À venir</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #2563eb;
+    --green: #10b981;
+    --navy: #0f172a;
+    --white: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f0f4ff;
+    --radius: 14px;
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
+    --shadow-md: 0 4px 18px rgba(0,0,0,0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { overflow-x: hidden; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 24px 18px 60px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .topbar-left .label {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex; align-items: center; gap: 5px;
+    margin-bottom: 2px;
+  }
+  .topbar-left h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: border-color .18s;
+  }
+  .back-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* ── HERO BADGE ── */
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #0d1b4b 0%, #1a3a7c 50%, #0e6e47 100%);
+    border-radius: 50px;
+    padding: 10px 20px;
+    margin: 16px 0 24px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .3px;
+  }
+  .hero-badge span { color: var(--green); }
+
+  /* ── SECTION TITLE ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    margin-top: 32px;
+  }
+  .section-header h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+  .badge-count {
+    background: linear-gradient(135deg, #3b82f6, #10b981);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 3px 11px;
+  }
+
+  /* ── FEATURE CARD ── */
+  .feature-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 16px;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .feature-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+  .feature-img-wrap {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background: #0d1b4b;
+  }
+  .feature-img-wrap img {
+    width: 100%;
+    display: block;
+    object-fit: contain;
+  }
+  .feature-img-wrap .soon-ribbon {
+    position: absolute;
+    top: 14px; right: -28px;
+    background: var(--green);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 4px 36px;
+    transform: rotate(35deg);
+    letter-spacing: .5px;
+  }
+
+  .feature-body {
+    padding: 18px 20px 20px;
+  }
+  .feature-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #fef3c7;
+    color: #b45309;
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 20px;
+    padding: 3px 10px;
+    margin-bottom: 10px;
+    letter-spacing: .3px;
+  }
+  .feature-tag.blue { background: #dbeafe; color: #1d4ed8; }
+  .feature-tag.green { background: #d1fae5; color: #065f46; }
+  .feature-tag.purple { background: #ede9fe; color: #5b21b6; }
+  .feature-tag.red { background: #fee2e2; color: #991b1b; }
+
+  .feature-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .feature-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+
+  .feature-points {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .feature-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-main);
+  }
+  .point-dot {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .point-dot.green { background: #d1fae5; }
+  .point-dot.blue  { background: #dbeafe; }
+  .point-dot.purple { background: #ede9fe; }
+  .point-dot.orange { background: #fef3c7; }
+
+  .notify-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    padding: 10px 20px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity .18s;
+  }
+  .notify-btn:hover { opacity: .88; }
+  .notify-btn.notified {
+    background: #d1fae5;
+    color: #065f46;
+  }
+
+  /* ── MINI CARDS ROW ── */
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .mini-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: box-shadow .2s;
+  }
+  .mini-card:hover { box-shadow: var(--shadow-sm); }
+  .mini-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mini-icon.green  { background: #d1fae5; }
+  .mini-icon.blue   { background: #dbeafe; }
+  .mini-icon.purple { background: #ede9fe; }
+  .mini-icon.orange { background: #fef3c7; }
+  .mini-icon.red    { background: #fee2e2; }
+  .mini-icon.teal   { background: #ccfbf1; }
+
+  .mini-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.3;
+  }
+  .mini-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .mini-soon {
+    display: inline-block;
+    background: #fef3c7;
+    color: #b45309;
+    font-size: 10px;
+    font-weight: 800;
+    border-radius: 20px;
+    padding: 2px 9px;
+    align-self: flex-start;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 12px;
+  }
+  .tl-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .tl-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 36px;
+  }
+  .tl-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2.5px solid var(--border);
+    background: var(--white);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .tl-dot.done  { border-color: var(--green); background: var(--green); }
+  .tl-dot.active { border-color: var(--primary); background: var(--primary); }
+  .tl-dot.soon  { border-color: #f59e0b; background: #fef3c7; }
+  .tl-line {
+    width: 2px;
+    flex: 1;
+    background: var(--border);
+    min-height: 32px;
+  }
+  .tl-content {
+    padding-bottom: 24px;
+    flex: 1;
+  }
+  .tl-phase {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .tl-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 3px;
+  }
+  .tl-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ── UPLOAD SECTION ── */
+  .upload-section {
+    margin-top: 36px;
+  }
+  .upload-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .upload-header h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+  .upload-header p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 32px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    background: var(--white);
+    margin-bottom: 20px;
+  }
+  .upload-zone:hover { border-color: var(--primary); background: #f0f6ff; }
+  .upload-zone label { cursor: pointer; display: block; }
+  .upload-zone svg { margin-bottom: 10px; }
+  .upload-zone p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .upload-zone strong { color: var(--primary); }
+
+  #imgInput { display: none; }
+
+  .upload-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    padding: 10px 22px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity .18s;
+    margin-top: 4px;
+  }
+  .upload-btn:hover { opacity: .88; }
+
+  /* ── GALLERY ── */
+  .gallery-empty {
+    text-align: center;
+    padding: 32px 20px;
+    color: var(--text-muted);
+    font-size: 13px;
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .gallery-item {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+    position: relative;
+  }
+  .gallery-item img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    aspect-ratio: 16/9;
+  }
+  .gallery-item .del-btn {
+    position: absolute;
+    top: 6px; right: 6px;
+    width: 26px; height: 26px;
+    background: rgba(0,0,0,.55);
+    border: none;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity .18s;
+  }
+  .gallery-item:hover .del-btn { opacity: 1; }
+
+
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="label">🚀 Nexora</div>
+    <h1>À venir</h1>
+  </div>
+  <a href="index.html" class="back-btn">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    Accueil
+  </a>
+</div>
+
+<div class="hero-badge">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+  Fonctionnalités <span>bientôt disponibles</span> sur Nexora
+</div>
+
+<!-- ══════════════ FONCTIONNALITÉ VEDETTE : TOP ÉTUDIANT ══════════════ -->
+<div class="section-header" style="margin-top: 0;">
+  <h2>Fonctionnalité vedette</h2>
+  <span class="badge-count">Bientôt</span>
+</div>
+
+<div class="feature-card">
+  <div class="feature-img-wrap">
+    <img src="top.png" alt="Top Étudiant – Nexora">
+    <div class="soon-ribbon">BIENTÔT</div>
+  </div>
+  <div class="feature-body">
+    <div class="feature-tag">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Classement
+    </div>
+    <div class="feature-title">Top Étudiant 🏆</div>
+    <div class="feature-desc">Le classement mensuel des meilleurs étudiants de Nexora arrive très bientôt. Accumule des points en participant, en partageant des ressources et en aidant la communauté.</div>
+    <div class="feature-points">
+      <div class="feature-point">
+        <div class="point-dot green">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <span>Sois actif chaque jour pour grimper dans le classement</span>
+      </div>
+      <div class="feature-point">
+        <div class="point-dot blue">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <span>Les meilleurs du mois remportent des cadeaux exclusifs</span>
+      </div>
+      <div class="feature-point">
+        <div class="point-dot purple">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <span>Écouteurs premium, bons d'achat, certificats spéciaux</span>
+      </div>
+    </div>
+    <button class="notify-btn" onclick="toggleNotify(this)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      Me notifier au lancement
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════ AUTRES FONCTIONNALITÉS À VENIR ══════════════ -->
+<div class="section-header">
+  <h2>Prochainement</h2>
+  <span class="badge-count">4 fonctions</span>
+</div>
+
+<div class="mini-grid">
+
+  <div class="mini-card">
+    <div class="mini-icon blue">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+    </div>
+    <div class="mini-title">Tableau de bord académique</div>
+    <div class="mini-desc">Suis tes notes, absences et progrès en un coup d'œil.</div>
+    <span class="mini-soon">Q4 2025</span>
+  </div>
+
+  <div class="mini-card">
+    <div class="mini-icon purple">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+    </div>
+    <div class="mini-title">QCM & Entraînements</div>
+    <div class="mini-desc">Des quiz interactifs par matière pour préparer tes examens.</div>
+    <span class="mini-soon">Q3 2025</span>
+  </div>
+
+  <div class="mini-card">
+    <div class="mini-icon teal">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    </div>
+    <div class="mini-title">Messagerie privée</div>
+    <div class="mini-desc">Échange directement avec tes camarades et professeurs.</div>
+    <span class="mini-soon">Q4 2025</span>
+  </div>
+
+  <div class="mini-card">
+    <div class="mini-icon red">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+    </div>
+    <div class="mini-title">Cours vidéo</div>
+    <div class="mini-desc">Des leçons en vidéo enregistrées par vos enseignants.</div>
+    <span class="mini-soon">2026</span>
+  </div>
+
+</div>
+
+<!-- ══════════════ FEUILLE DE ROUTE ══════════════ -->
+<div class="section-header">
+  <h2>Feuille de route</h2>
+</div>
+
+<div class="timeline">
+
+  <div class="tl-item">
+    <div class="tl-left">
+      <div class="tl-dot done"></div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-phase" style="color:#10b981;">✔ Terminé</div>
+      <div class="tl-title">Lancement de Nexora</div>
+      <div class="tl-sub">Inscription, filières, discussions, documents</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-left">
+      <div class="tl-dot active"></div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-phase" style="color:#3b82f6;">● En cours</div>
+      <div class="tl-title">Système de classement</div>
+      <div class="tl-sub">Top Étudiant, points, récompenses mensuelles</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-left">
+      <div class="tl-dot soon"></div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-phase" style="color:#f59e0b;">◐ Q3 2025</div>
+      <div class="tl-title">Groupes d'étude & QCM</div>
+      <div class="tl-sub">Sessions live, quiz interactifs par matière</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-left">
+      <div class="tl-dot"></div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-phase">◯ Q4 2025</div>
+      <div class="tl-title">Messagerie & Tableau de bord</div>
+      <div class="tl-sub">Chat privé, suivi académique personnalisé</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-left">
+      <div class="tl-dot"></div>
+    </div>
+    <div class="tl-content" style="padding-bottom: 0;">
+      <div class="tl-phase">◯ 2026</div>
+      <div class="tl-title">Marketplace & Cours vidéo</div>
+      <div class="tl-sub">Contenu payant, vidéos enseignants, certifications</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════ AJOUTER DES IMAGES ══════════════ -->
+<div class="upload-section">
+  <div class="upload-header">
+    <div>
+      <h2>Ajouter des visuels</h2>
+      <p>Ajoute des aperçus ou captures des prochaines fonctionnalités</p>
+    </div>
+  </div>
+
+  <input type="file" id="imgInput" accept="image/*" multiple>
+
+  <div class="upload-zone">
+    <label for="imgInput">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <p><strong>Clique ici pour ajouter des images</strong><br>PNG, JPG, GIF · Plusieurs fichiers acceptés</p>
+      <button class="upload-btn" onclick="document.getElementById('imgInput').click();event.preventDefault();">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Choisir des images
+      </button>
+    </label>
+  </div>
+
+  <div id="gallery">
+    <div class="gallery-empty">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:8px;display:block;margin-left:auto;margin-right:auto;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      Les images ajoutées apparaîtront ici
+    </div>
+  </div>
+</div>
+
+
+
+<script>
+  var images = [];
+
+  document.getElementById('imgInput').addEventListener('change', function(e) {
+    var files = Array.from(e.target.files);
+    files.forEach(function(file) {
+      var url = URL.createObjectURL(file);
+      images.push({ id: Date.now() + Math.random(), url: url, name: file.name });
+    });
+    e.target.value = '';
+    renderGallery();
+  });
+
+  function renderGallery() {
+    var g = document.getElementById('gallery');
+    if (images.length === 0) {
+      g.innerHTML = '<div class="gallery-empty">'
+        + '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:8px;display:block;margin-left:auto;margin-right:auto;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>'
+        + 'Les images ajoutées apparaîtront ici</div>';
+      return;
+    }
+    g.innerHTML = '<div class="gallery-grid">'
+      + images.map(function(img) {
+          return '<div class="gallery-item">'
+            + '<img src="' + img.url + '" alt="' + img.name + '">'
+            + '<button class="del-btn" onclick="removeImg(' + img.id + ')" title="Supprimer">'
+            + '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
+            + '</button></div>';
+        }).join('')
+      + '</div>';
+  }
+
+  function removeImg(id) {
+    var img = images.find(function(x) { return x.id === id; });
+    if (img) URL.revokeObjectURL(img.url);
+    images = images.filter(function(x) { return x.id !== id; });
+    renderGallery();
+  }
+
+  function toggleNotify(btn) {
+    if (btn.classList.contains('notified')) {
+      btn.classList.remove('notified');
+      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg> Me notifier au lancement';
+    } else {
+      btn.classList.add('notified');
+      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Notification activée !';
+    }
+  }
+
+
+</script>
+
+</body>
+</html>
